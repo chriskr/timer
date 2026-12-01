@@ -12,7 +12,8 @@ body {
   xbottom: 40px;
   xleft: 80px;
   display: flex;
-  padding-top: 5.7vh;
+  /* stay clear of the window buttons in the borderless desktop app */
+  padding-top: max(5.7vh, calc(env(titlebar-area-height, 0px) + 1vh));
   padding-bottom: 15vh;
   flex-direction: column;
   align-items: center;
@@ -106,3 +107,17 @@ stroke-width: 1px;
   stroke: hsla(23, 61%, 15%, .75);
 }
 
+
+/* Borderless desktop app (Window Controls Overlay): the page reaches the top
+   of the window, this strip replaces the title bar for dragging the window.
+   Outside that mode the env() values are 0 and the strip has no size. */
+.titlebar {
+  position: fixed;
+  left: env(titlebar-area-x, 0);
+  top: env(titlebar-area-y, 0);
+  width: env(titlebar-area-width, 0);
+  height: env(titlebar-area-height, 0);
+  z-index: 10;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
