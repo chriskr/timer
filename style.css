@@ -126,15 +126,20 @@ stroke-width: 1px;
    colour of the window-button area (theme_color). The gradient runs at a
    right angle to the window diagonal, from transparent at the bottom left
    towards the corner; with "to top right" 100% is exactly that corner.
+   Distances are measured back from the corner along the gradient, so the
+   blend has the same size in every window. The inner corner of the
+   window-button area (about 114 x 35px) lies about 100px from the window
+   corner, so --solid must stay a little above that.
    (The top left corner already matches the image.) */
 @media (display-mode: window-controls-overlay) {
   html {
     --corner: #e3ab76;
-    --fade-from: 70%;
-    --solid-from: 90%;
+    --solid: 105px; /* full colour from here to the corner */
+    --fade: 100px;  /* length of the transition before that */
     background-image:
-      linear-gradient(to top right, transparent var(--fade-from),
-        var(--corner) var(--solid-from)),
+      linear-gradient(to top right,
+        transparent calc(100% - var(--solid) - var(--fade)),
+        var(--corner) calc(100% - var(--solid))),
       url(blade-runner-2049.jpg);
   }
 }
