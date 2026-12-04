@@ -121,3 +121,21 @@ stroke-width: 1px;
   -webkit-app-region: drag;
   app-region: drag;
 }
+
+/* Borderless desktop app: blend the two top corners of the image into the
+   colour of the window-button areas (theme_color). Each gradient runs at a
+   right angle to a diagonal of the window, from transparent towards the
+   corner; with "to top left/right" the 100% point is exactly that corner. */
+@media (display-mode: window-controls-overlay) {
+  html {
+    --corner: #e3ab76;
+    --fade-from: 70%;
+    --solid-from: 90%;
+    background-image:
+      linear-gradient(to top left, transparent var(--fade-from),
+        var(--corner) var(--solid-from)),
+      linear-gradient(to top right, transparent var(--fade-from),
+        var(--corner) var(--solid-from)),
+      url(blade-runner-2049.jpg);
+  }
+}
